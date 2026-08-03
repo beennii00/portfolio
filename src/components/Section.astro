@@ -1,0 +1,17 @@
+---
+export interface Props {
+	id: string;
+	index: string;
+	title: string;
+}
+const { id, index, title } = Astro.props;
+---
+
+<section id={id} class="max-w-5xl mx-auto px-6 py-16 md:py-24 scroll-mt-20">
+	<div data-reveal class="flex items-center gap-4 mb-10">
+		<span class="font-mono text-sm text-blue-500">{index}</span>
+		<h3 class="text-2xl md:text-3xl font-bold text-white tracking-tight">{title}</h3>
+		<span class="h-px flex-1 bg-gradient-to-r from-slate-800 to-transparent"></span>
+	</div>
+	<slot />
+</section>

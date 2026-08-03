@@ -1,0 +1,40 @@
+---
+import Section from './Section.astro';
+
+const timeline = [
+	{
+		when: '2023 — Present',
+		title: 'BSc Computer Engineering',
+		place: 'Universitat Politècnica de València (UPV)',
+		detail:
+			'4th year. Focus on software architecture, data structures, databases and object-oriented design. Coursework projects in C#, Java and C/C++.',
+	},
+	{
+		when: 'Ongoing',
+		title: 'Self-directed AI & backend work',
+		place: 'Personal projects',
+		detail:
+			'Building production-style backends with .NET, integrating LLMs, embeddings and vision APIs — including the DROP.AI recognition engine.',
+	},
+];
+---
+
+<Section id="education" index="04" title="Education & path">
+	<div class="relative pl-8 space-y-8">
+		<span
+			aria-hidden="true"
+			class="absolute left-[7px] top-2 bottom-2 w-px bg-gradient-to-b from-blue-500/60 via-slate-800 to-transparent"
+		></span>
+		{
+			timeline.map((t, i) => (
+				<div data-reveal style={`--reveal-delay:${i * 100}ms`} class="relative">
+					<span class="absolute -left-8 top-1.5 h-3.5 w-3.5 rounded-full border-2 border-blue-500 bg-slate-950" />
+					<div class="font-mono text-xs text-blue-400 mb-1">{t.when}</div>
+					<h4 class="text-lg font-bold text-white">{t.title}</h4>
+					<div class="text-sm text-slate-400 mb-2">{t.place}</div>
+					<p class="text-slate-400 leading-relaxed max-w-2xl">{t.detail}</p>
+				</div>
+			))
+		}
+	</div>
+</Section>

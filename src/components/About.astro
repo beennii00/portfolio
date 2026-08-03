@@ -1,0 +1,44 @@
+---
+import Section from './Section.astro';
+
+const facts = [
+	{ value: '4th yr', label: 'Computer Engineering @ UPV' },
+	{ value: 'C# / .NET', label: 'Primary backend stack' },
+	{ value: 'AI', label: 'Integrating LLMs into real products' },
+];
+---
+
+<Section id="about" index="01" title="About me">
+	<div class="grid md:grid-cols-5 gap-10 items-start">
+		<div data-reveal class="md:col-span-3 space-y-4 text-lg leading-relaxed text-slate-400">
+			<p>
+				I'm a Computer Engineering student who fell for the <span class="text-slate-200"
+					>backend</span
+				>: the part where architecture, data and correctness actually decide whether a product
+				holds up under real use.
+			</p>
+			<p>
+				Lately I've been going deep on <span class="text-slate-200"
+					>AI-powered products</span
+				> — designing entity-resolution pipelines, embedding-based matching and caching layers
+				that keep costs sane. I like turning a messy, real-world problem into a system that's
+				clean enough to explain on a whiteboard.
+			</p>
+			<p>
+				I'm looking for a software engineering internship in an English-speaking team where I
+				can ship real backend work and keep leveling up.
+			</p>
+		</div>
+
+		<div data-reveal style="--reveal-delay:120ms" class="md:col-span-2 space-y-3">
+			{
+				facts.map((f) => (
+					<div class="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
+						<div class="text-xl font-bold text-white">{f.value}</div>
+						<div class="text-sm text-slate-400">{f.label}</div>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</Section>

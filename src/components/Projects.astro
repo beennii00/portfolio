@@ -1,0 +1,115 @@
+---
+import Section from './Section.astro';
+
+const featured = {
+	name: 'DROP.AI — AI Personal Shopper',
+	blurb:
+		'Upload a photo of an outfit and AI detects every garment, then offers per-item actions: find similar outfits, generate a look, check resale prices or buy it. Built a product-centric recognition engine — normalized keys, semantic name embeddings, perceptual hashing and a visual-embedding tier — so future photos resolve to the same product, not a loose image, cutting expensive API calls.',
+	tags: ['.NET 10', 'Flutter', 'Gemini', 'Embeddings', 'Google Vision', 'SQLite'],
+	href: 'https://github.com/beennii00',
+	cta: 'View project',
+};
+
+const projects = [
+	{
+		name: 'Votify Backend System',
+		blurb:
+			'Secure, N-Tier backend for a digital voting platform. Complex state management, custom LLM integration for user feedback and role-based access control.',
+		tags: ['C#', '.NET', 'SQL'],
+		href: 'https://github.com/beennii00/Votify-Backend',
+		cta: 'View source',
+	},
+	{
+		name: 'Cartography App',
+		blurb:
+			'Desktop app for geographic data management and spatial visualization, built with strict OOP principles and an MVC architecture.',
+		tags: ['Java', 'MVC', 'OOP'],
+		href: 'https://github.com/beennii00/Cartography-App',
+		cta: 'View source',
+	},
+	{
+		name: 'Bella Italia — Digital Branding',
+		blurb:
+			'End-to-end technical consulting and digital branding for a local restaurant: full web presence and custom logo to establish a modern digital identity.',
+		tags: ['Web Design', 'Branding', 'Consulting'],
+		href: 'https://github.com/beennii00/bella-italia',
+		cta: 'View project',
+	},
+];
+---
+
+<Section id="projects" index="03" title="Featured projects">
+	<!-- Proyecto estrella -->
+	<a
+		data-reveal
+		href={featured.href}
+		target="_blank"
+		rel="noopener noreferrer"
+		class="group relative block rounded-2xl border border-slate-800 bg-slate-900/50 p-8 mb-6 overflow-hidden hover:border-blue-500/60 transition-colors"
+	>
+		<div
+			aria-hidden="true"
+			class="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-blue-600/10 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity"
+		>
+		</div>
+		<div class="relative">
+			<div class="flex items-center gap-3 mb-3">
+				<span
+					class="text-xs font-semibold uppercase tracking-wider text-blue-400 bg-blue-500/10 px-2.5 py-1 rounded-full"
+				>
+					Flagship
+				</span>
+				<h4
+					class="text-2xl font-bold text-white group-hover:text-blue-400 transition-colors"
+				>
+					{featured.name}
+				</h4>
+			</div>
+			<p class="text-slate-400 leading-relaxed max-w-3xl mb-5">{featured.blurb}</p>
+			<div class="flex flex-wrap gap-2 mb-5">
+				{
+					featured.tags.map((t) => (
+						<span class="text-xs font-medium px-2.5 py-1 bg-slate-800 rounded text-blue-300">
+							{t}
+						</span>
+					))
+				}
+			</div>
+			<span class="text-sm font-medium text-blue-500 group-hover:text-blue-400">
+				{featured.cta}
+				<span class="inline-block transition-transform group-hover:translate-x-1">&rarr;</span>
+			</span>
+		</div>
+	</a>
+
+	<!-- Resto de proyectos -->
+	<div class="grid md:grid-cols-3 gap-6">
+		{
+			projects.map((p, i) => (
+				<a
+					data-reveal
+					style={`--reveal-delay:${i * 90}ms`}
+					href={p.href}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="group flex flex-col rounded-xl border border-slate-800 bg-slate-900/40 p-6 hover:border-blue-500/60 hover:-translate-y-1 transition-all"
+				>
+					<h4 class="text-lg font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">
+						{p.name}
+					</h4>
+					<p class="text-sm text-slate-400 leading-relaxed mb-4 flex-1">{p.blurb}</p>
+					<div class="flex flex-wrap gap-2 mb-4">
+						{p.tags.map((t) => (
+							<span class="text-xs font-semibold px-2 py-1 bg-slate-800 rounded text-blue-300">
+								{t}
+							</span>
+						))}
+					</div>
+					<span class="text-sm font-medium text-blue-500 group-hover:text-blue-400">
+						{p.cta} <span class="inline-block transition-transform group-hover:translate-x-1">&rarr;</span>
+					</span>
+				</a>
+			))
+		}
+	</div>
+</Section>
