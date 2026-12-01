@@ -3,32 +3,36 @@ import Section from './Section.astro';
 
 const featured = {
 	name: 'DROP.AI — AI Personal Shopper',
+	note: 'Solo project · private beta · backend live on Fly.io',
 	blurb:
 		'Upload a photo of an outfit and AI detects every garment, then offers per-item actions: find similar outfits, generate a look, check resale prices or buy it. Built a product-centric recognition engine — normalized keys, semantic name embeddings, perceptual hashing and a visual-embedding tier — so future photos resolve to the same product, not a loose image, cutting expensive API calls.',
 	tags: ['.NET 10', 'Flutter', 'Gemini', 'Embeddings', 'Google Vision', 'SQLite'],
-	href: 'https://github.com/beennii00',
-	cta: 'View project',
+	href: 'mailto:elabdeben@gmail.com?subject=DROP.AI%20walkthrough',
+	cta: 'Request a walkthrough',
 };
 
 const projects = [
 	{
-		name: 'Votify Backend System',
+		name: 'Votify — Voting Platform Backend',
+		note: 'Team project · my focus: LLM roadmap service, role-based access control & the voting state machine',
 		blurb:
-			'Secure, N-Tier backend for a digital voting platform. Complex state management, custom LLM integration for user feedback and role-based access control.',
-		tags: ['C#', '.NET', 'SQL'],
+			'Secure, N-tier C#/.NET backend for a digital voting platform with a Blazor frontend. Lifecycle state machine for voting events, role-based access between public voters and jury, and an async LLM service that builds feedback from user history.',
+		tags: ['C#', '.NET', 'Blazor', 'LLM'],
 		href: 'https://github.com/beennii00/Votify-Backend',
 		cta: 'View source',
 	},
 	{
-		name: 'Cartography App',
+		name: 'Nautilab — Cartography Desktop App',
+		note: 'Team project · my focus: JavaFX UI, map tools & the quiz/session flow',
 		blurb:
-			'Desktop app for geographic data management and spatial visualization, built with strict OOP principles and an MVC architecture.',
-		tags: ['Java', 'MVC', 'OOP'],
-		href: 'https://github.com/beennii00/Cartography-App',
+			'JavaFX desktop app (POI_UPV) for managing points of interest over a map: marking, drawing and measuring tools, plus an authentication flow and a quiz mode with scoring and session history. MVC-inspired, built with Ant.',
+		tags: ['Java', 'JavaFX', 'MVC'],
+		href: 'https://github.com/beennii00/Nautilab',
 		cta: 'View source',
 	},
 	{
 		name: 'Bella Italia — Digital Branding',
+		note: 'Freelance · consulting & web presence for a local restaurant',
 		blurb:
 			'End-to-end technical consulting and digital branding for a local restaurant: full web presence and custom logo to establish a modern digital identity.',
 		tags: ['Web Design', 'Branding', 'Consulting'],
@@ -65,6 +69,7 @@ const projects = [
 					{featured.name}
 				</h4>
 			</div>
+			<p class="text-xs font-medium text-slate-500 mb-3">{featured.note}</p>
 			<p class="text-slate-400 leading-relaxed max-w-3xl mb-5">{featured.blurb}</p>
 			<div class="flex flex-wrap gap-2 mb-5">
 				{
@@ -94,9 +99,10 @@ const projects = [
 					rel="noopener noreferrer"
 					class="group flex flex-col rounded-xl border border-slate-800 bg-slate-900/40 p-6 hover:border-blue-500/60 hover:-translate-y-1 transition-all"
 				>
-					<h4 class="text-lg font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">
+					<h4 class="text-lg font-bold text-white mb-1 group-hover:text-blue-400 transition-colors">
 						{p.name}
 					</h4>
+					<p class="text-[11px] font-medium text-slate-500 mb-3">{p.note}</p>
 					<p class="text-sm text-slate-400 leading-relaxed mb-4 flex-1">{p.blurb}</p>
 					<div class="flex flex-wrap gap-2 mb-4">
 						{p.tags.map((t) => (
