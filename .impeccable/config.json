@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/components/Hero.astro"
+        ],
+        "createdAt": "2026-12-01T22:52:56.537Z",
+        "reason": "intentional hero name accent, kept by user across multiple deploys"
+      }
+    ]
+  }
+}
