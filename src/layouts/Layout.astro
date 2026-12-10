@@ -2,18 +2,22 @@
 export interface Props {
 	title?: string;
 	description?: string;
+	lang?: string;
+	image?: string;
 }
 
 const {
 	title = "Abdessamad Benalia | Software Engineer",
 	description = "4th-year Computer Engineering student at UPV. Backend developer specialized in C#/.NET, scalable architectures and AI integration.",
+	lang = "en",
+	image,
 } = Astro.props;
 
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astro.url.pathname;
 ---
 
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang={lang} class="scroll-smooth">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -35,6 +39,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : As
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
+		{image && <meta property="og:image" content={new URL(image, Astro.site).href} />}
 
 		<!-- Fonts -->
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -43,6 +48,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : As
 			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
 			rel="stylesheet"
 		/>
+		<slot name="head" />
 	</head>
 	<body
 		class="min-h-screen bg-slate-950 text-slate-300 font-sans antialiased selection:bg-blue-500 selection:text-white"

@@ -1,0 +1,220 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Capturas o vídeo: deja los archivos en public/drop-ai/ y añade aquí su nombre.
+// Con la lista vacía, la sección no se muestra.
+const shots: string[] = [];
+const video = ''; // p. ej. 'demo.mp4'
+
+const testerMail =
+	'mailto:elabdeben@gmail.com?subject=Quiero%20probar%20DROP.AI&body=Hola%2C%20quiero%20ser%20tester%20de%20DROP.AI.%0A%0AMi%20Gmail%20(el%20de%20Google%20Play)%3A%20';
+
+const features = [
+	['Identifícala', 'Marca y modelo exactos de cada prenda, no "una sudadera negra".'],
+	['Similares', 'Alternativas de otras marcas, con foto, precio y tienda.'],
+	['Consíguela', 'Comparamos tiendas y te llevamos a la más barata.'],
+	['Reventa', 'Precios en StockX, Vinted, Wallapop, Grailed y más.'],
+	['Monta el outfit', 'La IA propone el resto del look y te lo enseña en una imagen.'],
+	['Tu armario', 'Todo lo que identificas se guarda, con lo que vale.'],
+];
+
+const steps = [
+	['01', 'Haz una foto', 'Tuya, de la calle o una captura de Instagram.'],
+	['02', 'Toca una prenda', 'La app detecta cada prenda por separado.'],
+	['03', 'Elige qué hacer', 'Identificarla, buscar similares, comprarla o ver su reventa.'],
+];
+
+const stack = [
+	['App', 'Flutter (Android ahora; iOS en camino), 7 idiomas incluido árabe (RTL), notificaciones push'],
+	['API', '.NET 10 desplegada en Fly.io'],
+	['Visión', 'Google Lens (SearchAPI) + Gemini para detectar y nombrar cada prenda'],
+	[
+		'Motor de reconocimiento',
+		'Claves normalizadas, embeddings semánticos de nombres, hashing perceptual y un nivel de embeddings visuales: la misma prenda en otra foto se resuelve al mismo producto sin volver a pagar la API',
+	],
+	['Pagos', 'Tokens con Google Play Billing y anuncios recompensados de AdMob'],
+	['Cuentas', 'Firebase Auth (Google y correo), exportar y borrar datos desde la app'],
+];
+---
+
+<Layout
+	lang="es"
+	title="DROP.AI — Identifica cualquier prenda de una foto"
+	description="Haz una foto a un outfit y DROP.AI te dice la marca y el modelo de cada prenda, dónde comprarla más barata y cuánto vale de segunda mano."
+	image="/drop-ai/feature.png"
+>
+	<link slot="head" rel="preconnect" href="https://fonts.googleapis.com" />
+	<link
+		slot="head"
+		href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap"
+		rel="stylesheet"
+	/>
+
+	<div class="drop min-h-screen bg-[#141211] text-[#d9d2c7]">
+		<header class="max-w-5xl mx-auto px-6 py-6 flex items-center justify-between">
+			<a href="/" class="text-sm text-[#a39b8f] hover:text-[#f3ece1]">&larr; Abdessamad Benalia</a>
+			<a href={testerMail} class="text-sm font-medium text-[#d8b67e] hover:text-[#f3ece1]">
+				Quiero probarla
+			</a>
+		</header>
+
+		<main>
+			<!-- Hero -->
+			<section class="max-w-5xl mx-auto px-6 pt-10 pb-20 grid md:grid-cols-[1.2fr_1fr] gap-12 items-center">
+				<div>
+					<h1 class="serif text-5xl md:text-7xl text-[#f3ece1] leading-[1.05] mb-6">
+						DROP<span class="text-[#d8b67e]">.AI</span>
+					</h1>
+					<p class="text-xl md:text-2xl text-[#f3ece1] mb-4">Identifica cualquier prenda de una foto.</p>
+					<p class="text-[#a39b8f] leading-relaxed mb-8 max-w-lg">
+						¿Has visto un outfit que te gusta y no sabes de qué marca es? Haz una foto y DROP.AI
+						te dice la marca y el modelo de cada prenda, dónde comprarla más barata y cuánto vale de
+						segunda mano.
+					</p>
+					<div class="flex flex-wrap gap-3">
+						<a
+							href={testerMail}
+							class="rounded-full bg-[#d8b67e] px-6 py-3 font-semibold text-[#141211] hover:bg-[#e8cb98] transition-colors"
+						>
+							Hazte tester en Android
+						</a>
+						<a
+							href="#como-esta-hecha"
+							class="rounded-full border border-[#3a342e] px-6 py-3 font-medium text-[#f3ece1] hover:border-[#d8b67e] transition-colors"
+						>
+							Cómo está hecha
+						</a>
+					</div>
+					<p class="text-xs text-[#7d756a] mt-4">
+						Fase de prueba cerrada en Google Play. Escríbeme con tu Gmail y te doy acceso.
+					</p>
+				</div>
+				<img
+					src="/drop-ai/feature.png"
+					alt="Logotipo de DROP.AI: una percha con el texto Identifica cualquier prenda de una foto"
+					width="1024"
+					height="500"
+					class="rounded-2xl border border-[#2a2622] w-full"
+				/>
+			</section>
+
+			<!-- Cómo funciona -->
+			<section class="border-t border-[#2a2622]">
+				<div class="max-w-5xl mx-auto px-6 py-20">
+					<h2 class="serif text-3xl md:text-4xl text-[#f3ece1] mb-12">Tres toques</h2>
+					<ol class="grid md:grid-cols-3 gap-8">
+						{
+							steps.map(([n, t, d]) => (
+								<li>
+									<span class="font-mono text-sm text-[#d8b67e]">{n}</span>
+									<h3 class="text-lg font-semibold text-[#f3ece1] mt-2 mb-1">{t}</h3>
+									<p class="text-[#a39b8f]">{d}</p>
+								</li>
+							))
+						}
+					</ol>
+				</div>
+			</section>
+
+			{
+				(shots.length > 0 || video) && (
+					<section class="border-t border-[#2a2622]">
+						<div class="max-w-5xl mx-auto px-6 py-20">
+							<h2 class="serif text-3xl md:text-4xl text-[#f3ece1] mb-12">Así se ve</h2>
+							{video && (
+								<video
+									src={`/drop-ai/${video}`}
+									controls
+									muted
+									playsinline
+									preload="metadata"
+									class="mx-auto mb-12 max-h-[640px] rounded-3xl border border-[#2a2622]"
+								/>
+							)}
+							<div class="flex gap-6 overflow-x-auto pb-4">
+								{shots.map((s) => (
+									<img
+										src={`/drop-ai/${s}`}
+										alt="Captura de DROP.AI"
+										loading="lazy"
+										class="h-[520px] w-auto rounded-3xl border border-[#2a2622]"
+									/>
+								))}
+							</div>
+						</div>
+					</section>
+				)
+			}
+
+			<!-- Qué puedes hacer -->
+			<section class="border-t border-[#2a2622]">
+				<div class="max-w-5xl mx-auto px-6 py-20">
+					<h2 class="serif text-3xl md:text-4xl text-[#f3ece1] mb-12">Con cada prenda</h2>
+					<div class="grid sm:grid-cols-2 md:grid-cols-3 gap-px bg-[#2a2622] rounded-2xl overflow-hidden">
+						{
+							features.map(([t, d]) => (
+								<div class="bg-[#171513] p-6">
+									<h3 class="font-semibold text-[#f3ece1] mb-2">{t}</h3>
+									<p class="text-sm text-[#a39b8f] leading-relaxed">{d}</p>
+								</div>
+							))
+						}
+					</div>
+					<p class="text-sm text-[#7d756a] mt-6 max-w-2xl">
+						Analizar una foto es gratis. Las acciones que consultan tiendas gastan tokens y siempre ves
+						cuánto cuestan antes. Si no encontramos nada, te devolvemos los tokens.
+					</p>
+				</div>
+			</section>
+
+			<!-- Cómo está hecha -->
+			<section id="como-esta-hecha" class="border-t border-[#2a2622] scroll-mt-8">
+				<div class="max-w-5xl mx-auto px-6 py-20">
+					<h2 class="serif text-3xl md:text-4xl text-[#f3ece1] mb-3">Cómo está hecha</h2>
+					<p class="text-[#a39b8f] mb-10 max-w-2xl">
+						Proyecto en solitario: diseño, app, backend, despliegue, pagos y ficha de Google Play. El
+						código es privado; si quieres verlo, te lo enseño en una llamada.
+					</p>
+					<dl class="divide-y divide-[#2a2622] border-y border-[#2a2622]">
+						{
+							stack.map(([k, v]) => (
+								<div class="grid md:grid-cols-[220px_1fr] gap-2 py-4">
+									<dt class="font-mono text-sm text-[#d8b67e]">{k}</dt>
+									<dd class="text-[#d9d2c7]">{v}</dd>
+								</div>
+							))
+						}
+					</dl>
+					<div class="flex flex-wrap gap-3 mt-10">
+						<a
+							href="mailto:elabdeben@gmail.com?subject=DROP.AI%20walkthrough"
+							class="rounded-full border border-[#3a342e] px-6 py-3 font-medium text-[#f3ece1] hover:border-[#d8b67e] transition-colors"
+						>
+							Pedir una demo del código
+						</a>
+						<a
+							href="/"
+							class="rounded-full px-6 py-3 font-medium text-[#a39b8f] hover:text-[#f3ece1] transition-colors"
+						>
+							Ver el resto de proyectos
+						</a>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="border-t border-[#2a2622]">
+			<div class="max-w-5xl mx-auto px-6 py-8 flex flex-col sm:flex-row justify-between gap-3 text-sm text-[#7d756a]">
+				<p>© 2026 Abdessamad Benalia</p>
+				<a href="https://summer-thunder-060.fly.dev/legal/privacy" class="hover:text-[#f3ece1]">Privacidad</a>
+			</div>
+		</footer>
+	</div>
+</Layout>
+
+<style>
+	.drop :global(.serif) {
+		font-family: 'DM Serif Display', Georgia, serif;
+		font-weight: 400;
+	}
+</style>
