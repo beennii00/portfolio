@@ -19,6 +19,7 @@ const projects = [
 			'Football management game with a real match engine, multi-season careers, a tactical minigame and optional AI narrative: Claude writes the press coverage from engine facts, with schema-validated output, server-side keys and rate limits. 275+ tests.',
 		tags: ['React', 'TypeScript', 'Express', 'Claude API', 'Vitest'],
 		href: 'https://mister-blond.vercel.app',
+		image: '/projects/mister.webp',
 		cta: 'Play it',
 	},
 	{
@@ -28,6 +29,7 @@ const projects = [
 			'Platform managing the full lifecycle of a lost item — loss reports, found items, QR-based custody and claims. I built the data model and layered Spring Boot backend, sign-up/login, map place-search (OpenStreetMap), and in-app + push notifications.',
 		tags: ['Java', 'Spring Boot', 'Flutter', 'PostgreSQL'],
 		href: 'mailto:elabdeben@gmail.com?subject=Locate%20code',
+		image: '/projects/foundit.webp',
 		cta: 'Code on request',
 	},
 	{
@@ -37,6 +39,7 @@ const projects = [
 			'Secure, N-tier C#/.NET backend for a digital voting platform with a Blazor frontend. Lifecycle state machine for voting events, role-based access between public voters and jury, and an async LLM service that builds feedback from user history.',
 		tags: ['C#', '.NET', 'Blazor', 'LLM'],
 		href: 'https://github.com/beennii00/Votify-Backend',
+		image: '/projects/votify.webp',
 		cta: 'View source',
 	},
 	{
@@ -46,6 +49,7 @@ const projects = [
 			'JavaFX desktop app (POI_UPV) for managing points of interest over a map: marking, drawing and measuring tools, plus an authentication flow and a quiz mode with scoring and session history. MVC-inspired, built with Ant.',
 		tags: ['Java', 'JavaFX', 'MVC'],
 		href: 'https://github.com/beennii00/Nautilab',
+		image: '/projects/nautilab.webp',
 		cta: 'View source',
 	},
 	{
@@ -55,6 +59,7 @@ const projects = [
 			'End-to-end technical consulting and digital branding for a local restaurant: full web presence and custom logo to establish a modern digital identity.',
 		tags: ['Web Design', 'Branding', 'Consulting'],
 		href: 'https://github.com/beennii00/bella-italia',
+		image: '/projects/bella.webp',
 		cta: 'View project',
 	},
 ];
@@ -65,8 +70,6 @@ const projects = [
 	<a
 		data-reveal
 		href={featured.href}
-		target="_blank"
-		rel="noopener noreferrer"
 		class="group relative block rounded-2xl border border-slate-800 bg-slate-900/50 p-8 mb-6 overflow-hidden hover:border-blue-500/60 transition-colors"
 	>
 		<div
@@ -74,7 +77,8 @@ const projects = [
 			class="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-blue-600/10 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity"
 		>
 		</div>
-		<div class="relative">
+		<div class="relative md:grid md:grid-cols-[1fr_200px] md:gap-8 md:items-center">
+		<div>
 			<div class="flex items-center gap-3 mb-3">
 				<span
 					class="text-xs font-semibold uppercase tracking-wider text-blue-400 bg-blue-500/10 px-2.5 py-1 rounded-full"
@@ -103,6 +107,15 @@ const projects = [
 				<span class="inline-block transition-transform group-hover:translate-x-1">&rarr;</span>
 			</span>
 		</div>
+		<img
+			src="/drop-ai/phone.webp"
+			alt="DROP.AI running on a phone: it has identified a pair of Nike Air Force 1 '07 in an outfit photo"
+			width="780"
+			height="1440"
+			loading="lazy"
+			class="hidden md:block w-full h-auto -my-4 drop-shadow-2xl transition-transform duration-500 group-hover:-translate-y-2 group-hover:-rotate-2"
+		/>
+		</div>
 	</a>
 
 	<!-- Resto de proyectos -->
@@ -117,6 +130,16 @@ const projects = [
 					rel="noopener noreferrer"
 					class="group flex flex-col rounded-xl border border-slate-800 bg-slate-900/40 p-6 hover:border-blue-500/60 hover:-translate-y-1 transition-all"
 				>
+					<div class="-mx-6 -mt-6 mb-5 aspect-[16/10] overflow-hidden rounded-t-xl border-b border-slate-800 bg-slate-950">
+						<img
+							src={p.image}
+							alt=""
+							width="960"
+							height="600"
+							loading="lazy"
+							class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+						/>
+					</div>
 					<h4 class="text-lg font-bold text-white mb-1 group-hover:text-blue-400 transition-colors">
 						{p.name}
 					</h4>

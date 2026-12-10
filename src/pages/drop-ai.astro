@@ -1,11 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-// Capturas o vídeo: deja los archivos en public/drop-ai/ y añade aquí su nombre.
-// Con la lista vacía, la sección no se muestra.
-const shots: string[] = [];
-const video = ''; // p. ej. 'demo.mp4'
-
 const testerMail =
 	'mailto:elabdeben@gmail.com?subject=Quiero%20probar%20DROP.AI&body=Hola%2C%20quiero%20ser%20tester%20de%20DROP.AI.%0A%0AMi%20Gmail%20(el%20de%20Google%20Play)%3A%20';
 
@@ -61,7 +56,7 @@ const stack = [
 		<main>
 			<!-- Hero -->
 			<section class="max-w-5xl mx-auto px-6 pt-10 pb-20 grid md:grid-cols-[1.2fr_1fr] gap-12 items-center">
-				<div>
+				<div data-reveal>
 					<h1 class="serif text-5xl md:text-7xl text-[#f3ece1] leading-[1.05] mb-6">
 						DROP<span class="text-[#d8b67e]">.AI</span>
 					</h1>
@@ -89,23 +84,27 @@ const stack = [
 						Fase de prueba cerrada en Google Play. Escríbeme con tu Gmail y te doy acceso.
 					</p>
 				</div>
-				<img
-					src="/drop-ai/feature.png"
-					alt="Logotipo de DROP.AI: una percha con el texto Identifica cualquier prenda de una foto"
-					width="1024"
-					height="500"
-					class="rounded-2xl border border-[#2a2622] w-full"
-				/>
+				<div class="relative mx-auto w-full max-w-[340px]">
+					<div class="glow absolute inset-0 -z-10" aria-hidden="true"></div>
+					<img
+						src="/drop-ai/phone.webp"
+						alt="DROP.AI en un móvil: ha identificado unas zapatillas Nike Air Force 1 '07 en la foto de un outfit"
+						width="780"
+						height="1440"
+						fetchpriority="high"
+						class="phone w-full h-auto"
+					/>
+				</div>
 			</section>
 
 			<!-- Cómo funciona -->
 			<section class="border-t border-[#2a2622]">
 				<div class="max-w-5xl mx-auto px-6 py-20">
-					<h2 class="serif text-3xl md:text-4xl text-[#f3ece1] mb-12">Tres toques</h2>
+					<h2 data-reveal class="serif text-3xl md:text-4xl text-[#f3ece1] mb-12">Tres toques</h2>
 					<ol class="grid md:grid-cols-3 gap-8">
 						{
-							steps.map(([n, t, d]) => (
-								<li>
+							steps.map(([n, t, d], i) => (
+								<li data-reveal style={`--reveal-delay:${i * 110}ms`}>
 									<span class="font-mono text-sm text-[#d8b67e]">{n}</span>
 									<h3 class="text-lg font-semibold text-[#f3ece1] mt-2 mb-1">{t}</h3>
 									<p class="text-[#a39b8f]">{d}</p>
@@ -116,44 +115,39 @@ const stack = [
 				</div>
 			</section>
 
-			{
-				(shots.length > 0 || video) && (
-					<section class="border-t border-[#2a2622]">
-						<div class="max-w-5xl mx-auto px-6 py-20">
-							<h2 class="serif text-3xl md:text-4xl text-[#f3ece1] mb-12">Así se ve</h2>
-							{video && (
-								<video
-									src={`/drop-ai/${video}`}
-									controls
-									muted
-									playsinline
-									preload="metadata"
-									class="mx-auto mb-12 max-h-[640px] rounded-3xl border border-[#2a2622]"
-								/>
-							)}
-							<div class="flex gap-6 overflow-x-auto pb-4">
-								{shots.map((s) => (
-									<img
-										src={`/drop-ai/${s}`}
-										alt="Captura de DROP.AI"
-										loading="lazy"
-										class="h-[520px] w-auto rounded-3xl border border-[#2a2622]"
-									/>
-								))}
-							</div>
-						</div>
-					</section>
-				)
-			}
+			<!-- Así se ve -->
+			<section class="border-t border-[#2a2622]">
+				<div class="max-w-5xl mx-auto px-6 py-20">
+					<h2 data-reveal class="serif text-3xl md:text-4xl text-[#f3ece1] mb-3">Así se ve</h2>
+					<p data-reveal class="text-[#a39b8f] mb-10 max-w-2xl">
+						De la foto a la marca y a su precio de reventa en unos segundos. Recorrido animado hecho con
+						la interfaz de la app.
+					</p>
+					<video
+						data-reveal
+						src="/drop-ai/demo.webm"
+						poster="/drop-ai/demo-poster.webp"
+						autoplay
+						loop
+						muted
+						playsinline
+						preload="metadata"
+						width="1920"
+						height="1080"
+						aria-label="Demo de DROP.AI: subir una foto, detectar las prendas, identificar unas zapatillas y ver sus precios de reventa"
+						class="w-full h-auto rounded-2xl border border-[#2a2622]"
+					></video>
+				</div>
+			</section>
 
 			<!-- Qué puedes hacer -->
 			<section class="border-t border-[#2a2622]">
 				<div class="max-w-5xl mx-auto px-6 py-20">
-					<h2 class="serif text-3xl md:text-4xl text-[#f3ece1] mb-12">Con cada prenda</h2>
+					<h2 data-reveal class="serif text-3xl md:text-4xl text-[#f3ece1] mb-12">Con cada prenda</h2>
 					<div class="grid sm:grid-cols-2 md:grid-cols-3 gap-px bg-[#2a2622] rounded-2xl overflow-hidden">
 						{
-							features.map(([t, d]) => (
-								<div class="bg-[#171513] p-6">
+							features.map(([t, d], i) => (
+								<div data-reveal style={`--reveal-delay:${i * 70}ms`} class="feat bg-[#171513] p-6">
 									<h3 class="font-semibold text-[#f3ece1] mb-2">{t}</h3>
 									<p class="text-sm text-[#a39b8f] leading-relaxed">{d}</p>
 								</div>
@@ -170,15 +164,15 @@ const stack = [
 			<!-- Cómo está hecha -->
 			<section id="como-esta-hecha" class="border-t border-[#2a2622] scroll-mt-8">
 				<div class="max-w-5xl mx-auto px-6 py-20">
-					<h2 class="serif text-3xl md:text-4xl text-[#f3ece1] mb-3">Cómo está hecha</h2>
+					<h2 data-reveal class="serif text-3xl md:text-4xl text-[#f3ece1] mb-3">Cómo está hecha</h2>
 					<p class="text-[#a39b8f] mb-10 max-w-2xl">
 						Proyecto en solitario: diseño, app, backend, despliegue, pagos y ficha de Google Play. El
 						código es privado; si quieres verlo, te lo enseño en una llamada.
 					</p>
 					<dl class="divide-y divide-[#2a2622] border-y border-[#2a2622]">
 						{
-							stack.map(([k, v]) => (
-								<div class="grid md:grid-cols-[220px_1fr] gap-2 py-4">
+							stack.map(([k, v], i) => (
+								<div data-reveal style={`--reveal-delay:${i * 60}ms`} class="grid md:grid-cols-[220px_1fr] gap-2 py-4">
 									<dt class="font-mono text-sm text-[#d8b67e]">{k}</dt>
 									<dd class="text-[#d9d2c7]">{v}</dd>
 								</div>
@@ -216,5 +210,37 @@ const stack = [
 	.drop :global(.serif) {
 		font-family: 'DM Serif Display', Georgia, serif;
 		font-weight: 400;
+	}
+	.glow {
+		background: radial-gradient(closest-side, rgba(216, 182, 126, 0.22), transparent);
+		transform: scale(1.35);
+	}
+	.phone {
+		filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.55));
+		animation:
+			phone-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) both,
+			phone-float 6s ease-in-out 1.1s infinite;
+	}
+	@keyframes phone-in {
+		from {
+			opacity: 0;
+			transform: translateY(48px) rotate(4deg) scale(0.96);
+		}
+	}
+	@keyframes phone-float {
+		50% {
+			transform: translateY(-10px) rotate(-0.6deg);
+		}
+	}
+	.feat {
+		transition: background-color 0.3s;
+	}
+	.feat:hover {
+		background-color: #1e1b18;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.phone {
+			animation: none;
+		}
 	}
 </style>
